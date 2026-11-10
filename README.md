@@ -71,7 +71,7 @@ const result = gateway(
 );
 ```
 
-From `lib/didit/browser.ts` (lines 49-58):
+From `lib/didit/browser.ts` (lines 79-88):
 
 ```ts
     void sdk.shared.startVerification({
@@ -114,7 +114,7 @@ sdkToken(
   );
 ```
 
-From `lib/igaming/policy.ts` (lines 442-479):
+From `lib/igaming/policy.ts` (lines 445-482):
 
 ```ts
 {
@@ -164,7 +164,7 @@ A rule counts the distinct players that claimed the welcome bonus from one devic
 
 ![Aurora Play telling a second account on the same device that the welcome offer is one per player, with a Signals callout](docs/images/aurora-play-casino-fraud-blocked.webp)
 
-From `lib/igaming/policy.ts` (lines 480-506):
+From `lib/igaming/policy.ts` (lines 483-509):
 
 ```ts
 {
