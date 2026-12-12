@@ -90,13 +90,15 @@ test("verification, signals and Authentication events", () => {
     events.checkDecided("kyc", { ...age, fullName: "Sofia Marin", documentType: "Passport", documentCountry: "Malta" })[0].detail,
     "Sofia Marin · Passport · Malta",
   );
-  const [device, bot] = events.deviceEvents({ firstVisit: true, botScore: 0.02, browser: "Chrome", os: "macOS" });
+  const firstVisit = events.deviceEvents({ firstVisit: true, browser: "Chrome", os: "macOS" });
+  const [device] = firstVisit;
 
   assert.equal(device.title, "New device fingerprinted");
   assert.equal(device.detail, "Chrome on macOS · first visit");
-  assert.equal(bot.title, "Bot protection: human");
-  assert.equal(bot.detail, "Bot score 0.02");
-  assert.equal(events.deviceEvents({ firstVisit: false, botScore: 0.9, browser: "Chrome", os: "Linux" })[1].tone, "stop");
+  assert.equal(firstVisit.length, 1);
+  const returning = events.deviceEvents({ firstVisit: false, browser: "Chrome", os: "Linux" });
+  assert.equal(returning.length, 1);
+  assert.equal(returning[0].title, "Known device");
   const signUp = events.authEvent({ sessionId: "s1", email: "sofia.marin@example.com", methods: ["passkey"], signUp: true, device: null });
 
   assert.equal(signUp.title, "Passkey created");
@@ -128,7 +130,7 @@ test("the console view shows this visitor's records, and says so when there are 
     kyc,
     activity,
     events: [],
-    device: { persistentId: "pid-1", botScore: 0.02, browser: "Chrome", os: "macOS" },
+    device: { persistentId: "pid-1", browser: "Chrome", os: "macOS" },
     accounts: [
       { playerId: "aurora-play-d1808cd5db4c84d057c140ac", label: "Sofia Marin", createdAt: 0 },
       { playerId: "aurora-play-f268a6123b269b6031ac0edf", label: "lucas.b@example.com", createdAt: 0 },

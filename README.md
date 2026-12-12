@@ -18,9 +18,11 @@ Each step names the Didit product and the call that does the work.
 
 A player creates an account in the casino's own modal.
 Passkey comes first, with Google, Apple and an email code as fallbacks, and bot protection on the form.
+The form also shows what the Signals SDK read from the browser, as `browser on OS`.
+The SDK only collects the device fingerprint and evidence: Didit scores bots on its servers, so the demo shows no bot score.
 The app wraps the page in `<DiditAuth>` from `@didit-protocol/auth-nextjs` and lets `diditAuthProxy` serve the sign-up, callback and session routes.
 
-![The Aurora Play sign-up modal with Create a passkey, Google, Apple and email code options and a Signals bot score callout](docs/images/aurora-play-casino-passkey-sign-up.webp)
+![The Aurora Play sign-up modal with Create a passkey, Google, Apple and email code options and a Signals device callout showing the visitor's browser and OS](docs/images/aurora-play-casino-passkey-sign-up.webp)
 
 From `middleware.ts` (lines 11-26):
 
@@ -235,7 +237,7 @@ sequenceDiagram
 | Capability | Didit product | Where in the code |
 | --- | --- | --- |
 | Passkey, Google, Apple and email-code sign-up | Authentication | `middleware.ts`, `app/layout.tsx`, `lib/didit/provider.tsx` |
-| Device fingerprint and bot score | Signals SDK | `lib/didit/browser.ts`, `lib/didit/provider.tsx` |
+| Device fingerprint (browser and OS shown in the demo; bot scoring runs server side at Didit) | Signals SDK | `lib/didit/browser.ts`, `lib/didit/provider.tsx` |
 | Age estimation with ID fallback | Verification, age estimation | `app/api/igaming/age-check/route.ts`, `scripts/lib/workflows.mjs` |
 | ID check on large deposits | Verification and Transaction Monitoring | `lib/igaming/policy.ts`, `app/api/igaming/verified/route.ts` |
 | Monitored deposits and withdrawals | Transaction Monitoring | `app/api/igaming/token/route.ts`, `components/igaming/use-aurora.ts` |
